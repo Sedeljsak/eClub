@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>eClub – Pogled za trenerja</title>
+<style>
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --primary: #2e7d32;
+  --primary-dark: #1b5e20;
+  --primary-soft: #e8f5e9;
+  --teal: #0f766e;
+  --teal-soft: #ccfbf1;
+  --meal-bg: #a7cbb8;
+  --meal-text: #133a24;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  min-height: 100vh;
+}
+/* Navbar */
+.navbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-left { display: flex; align-items: center; gap: 32px; height: 100%; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.brand img { height: 38px; width: auto; }
+.brand .e-letter { color: #163020; }
+.brand .club-word { color: var(--primary); }
+.nav-tabs { display: flex; gap: 6px; height: 100%; align-items: stretch; }
+.nav-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.nav-tab:hover { color: var(--text); background: #f8fafc; }
+.nav-tab.active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary);
+  background: #f4faf5;
+}
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.user-meta { display: flex; flex-direction: column; line-height: 1.2; }
+.user-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.user-role { font-size: 11.5px; color: var(--muted); }
+
+/* Layout */
+.container {
+  max-width: 1380px;
+  margin: 24px auto;
+  padding: 0 24px 40px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.card-title { font-size: 19px; font-weight: 700; color: var(--text); }
+.card-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Buttons & Inputs */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.15s;
+}
+.btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 7px; }
+.btn-danger-outline { color: var(--danger); border-color: #fecaca; background: #fff; }
+.btn-danger-outline:hover { background: var(--danger-soft); }
+.btn-success-outline { color: var(--primary-dark); border-color: #bbf7d0; background: #fff; }
+.btn-success-outline:hover { background: var(--primary-soft); }
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: var(--text);
+  background: #fff;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+}
+label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+.form-group { margin-bottom: 13px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-teal { background: #ccfbf1; color: #115e59; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.badge-slate { background: #f1f5f9; color: #334155; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 22px 24px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.modal-head h3 { font-size: 17px; }
+.modal-close {
+  background: none; border: none; font-size: 22px; color: var(--muted); cursor: pointer;
+}
+.modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #163020;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: 0.22s;
+  z-index: 300;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.tactics-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 1020px) {
+  .tactics-grid { grid-template-columns: 1fr; }
+}
+.tactics-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.tactics-bar select { width: auto; min-width: 150px; }
+
+/* Soccer Pitch */
+.pitch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 12;
+  max-height: 600px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #1e5c26;
+  background: repeating-linear-gradient(
+    to bottom,
+    #2f8539 0px,
+    #2f8539 48px,
+    #287631 48px,
+    #287631 96px
+  );
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.18);
+}
+.pitch-line-mid {
+  position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.55);
+}
+.pitch-circle {
+  position: absolute; top: 50%; left: 50%; width: 110px; height: 110px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255,255,255,0.55); border-radius: 50%;
+}
+.pitch-box-top {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 54%; height: 15%; border: 2px solid rgba(255,255,255,0.55); border-top: none;
+}
+.pitch-box-bot {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 54%; height: 15%; border: 2px solid rgba(255,255,255,0.55); border-bottom: none;
+}
+
+.pitch-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.12s;
+}
+.pitch-slot.drag-over .slot-circle {
+  transform: scale(1.18);
+  border-color: #fde047;
+  box-shadow: 0 0 0 5px rgba(253, 224, 71, 0.35);
+}
+.slot-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: 0.15s;
+}
+.pitch-slot.filled .slot-circle {
+  background: #ffffff;
+  color: #163020;
+  border: 2.5px solid #163020;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.slot-remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #fff;
+  border: 1.5px solid #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.pitch-slot.filled:hover .slot-remove { display: flex; }
+.slot-label {
+  background: rgba(15, 23, 42, 0.86);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pitch-hint {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Roster List */
+.roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.player-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: grab;
+  transition: 0.15s;
+}
+.player-card:hover { border-color: var(--primary); background: #f7fbf8; }
+.player-card.assigned { background: #f8fafc; border-style: dashed; opacity: 0.78; }
+.player-card.selected-click { border: 2px solid var(--primary); background: var(--primary-soft); }
+.player-left { display: flex; align-items: center; gap: 11px; }
+.jersey {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--primary-soft); color: var(--primary-dark);
+  font-weight: 800; font-size: 14px; display: grid; place-items: center; flex-shrink: 0;
+}
+.player-name-row { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; flex-wrap: wrap; }
+.player-specs { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Table for Igralci tab */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+th { background: #f8fafc; font-size: 12.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+
+/* Coach Schedule List */
+.sch-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.sch-item {
+  border: 1px solid var(--border); border-left: 5px solid var(--primary);
+  border-radius: 11px; padding: 14px; background: #fff;
+}
+.sch-item.tekma { border-left-color: var(--teal); }
+.sch-item.obrok { border-left-color: #7eb297; background: #f8fcf9; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <a href="#" class="brand" onclick="switchTab('postavitve'); return false;">
+      <img src="data:image/png;base64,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" alt="eClub logo" />
+      <span><span class="e-letter">e</span><span class="club-word">Club</span></span>
+    </a>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="postavitve" onclick="switchTab('postavitve')">Postavitve</button>
+      <button class="nav-tab" data-tab="urnik" onclick="switchTab('urnik')">Urnik</button>
+      <button class="nav-tab" data-tab="igralci" onclick="switchTab('igralci')">Igralci</button>
+      <button class="nav-tab" data-tab="komentarji" onclick="switchTab('komentarji')">Komentarji</button>
+    </nav>
+  </div>
+  <div class="nav-right">
+    <div class="user-chip">
+      <div class="avatar">{{ request.user.inicialke }}</div>
+      <div class="user-meta">
+        <span class="user-name">{{ request.user.polno_ime }}</span>
+        <span class="user-role">{{ request.user.get_vloga_display }}{% if klub %} · {{ klub.ime }}{% endif %}</span>
+      </div>
+    </div>
+    <a href="{% url 'odjava' %}" class="btn btn-sm btn-danger-outline">Odjava</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: POSTAVITVE -->
+  <section id="tab-postavitve" class="tab-panel active">
+    <div class="tactics-grid">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <h1 class="card-title">Taktična tabla</h1>
+            <p class="card-sub">Povleci igralca z miško na izbrano pozicijo na igrišču (ali klikni igralca in nato pozicijo).</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="saveCurrentLineup()">Shrani postavitev</button>
+        </div>
+
+        <div class="tactics-bar">
+          <select id="lineupSelect" onchange="loadLineup(this.value)"></select>
+          <select id="formationSelect" onchange="changeFormation(this.value)">
+            <option value="4-3-3">Formacija: 4-3-3</option>
+            <option value="4-4-2">Formacija: 4-4-2</option>
+            <option value="3-5-2">Formacija: 3-5-2</option>
+          </select>
+          <button class="btn btn-sm" onclick="openNewLineupModal()">+ Nova postavitev</button>
+          <button class="btn btn-sm btn-danger-outline" onclick="clearPitch()">Počisti igrišče</button>
+        </div>
+
+        <div class="pitch" id="pitch">
+          <div class="pitch-line-mid"></div>
+          <div class="pitch-circle"></div>
+          <div class="pitch-box-top"></div>
+          <div class="pitch-box-bot"></div>
+        </div>
+
+        <div class="pitch-hint">
+          <span id="filledCount">Dodeljenih igralcev: 0 / 11</span>
+          <span>Vsak igralec je lahko v postavitvi samo enkrat.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <h2 class="card-title">Seznam igralcev / Roster</h2>
+            <p class="card-sub">Lastnosti igralcev in hitro dodajanje zasebnih komentarjev</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <input type="text" id="rosterSearch" placeholder="Išči po imenu ali poziciji (npr. ST, LW, GK)..." oninput="renderRoster()" />
+        </div>
+
+        <div class="roster-list" id="rosterList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: URNIK -->
+  <section id="tab-urnik" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Urejanje urnika ekipe</h2>
+          <p class="card-sub">Trener dodaja treninge in tekme; obroke (malice) na urnik umešča Admin NK.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddEventModal()">+ Dodaj trening / tekmo</button>
+      </div>
+      <div class="sch-list" id="coachSchedule"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: IGRALCI -->
+  <section id="tab-igralci" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Lastnosti igralcev</h2>
+          <p class="card-sub">Celoten pregled profilov igralcev iz tabele <code>igralec_profil</code></p>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ime in priimek</th>
+              <th>Pozicija</th>
+              <th>Višina / Teža</th>
+              <th>Močna noga</th>
+              <th>Status</th>
+              <th>Akcija</th>
+            </tr>
+          </thead>
+          <tbody id="playersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: KOMENTARJI -->
+  <section id="tab-komentarji" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Zasebni komentarji igralcem</h2>
+          <p class="card-sub">Vsak komentar vidi izključno izbrani igralec.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openCommentModal(null)">+ Nov komentar</button>
+      </div>
+      <div id="coachCommentsList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal: Dodaj komentar -->
+<div class="modal-backdrop" id="commentModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Dodaj zasebni komentar igralcu</h3>
+      <button class="modal-close" onclick="closeModal('commentModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label for="cPlayer">Igralec</label>
+      <select id="cPlayer"></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="cContext">Kontekst</label>
+        <select id="cContext">
+          <option value="trening">Med treningom</option>
+          <option value="tekma">Med tekmo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cEvent">Dogodek (opcijsko)</label>
+        <select id="cEvent"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="cText">Besedilo komentarja</label>
+      <textarea id="cText" rows="3" placeholder="Vnesi povratno informacijo za igralca..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('commentModal')">Prekliči</button>
+      <button class="btn btn-primary" onclick="submitComment()">Shrani komentar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nova postavitev -->
+<div class="modal-backdrop" id="newLineupModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Ustvari novo postavitev</h3>
+      <button class="modal-close" onclick="closeModal('newLineupModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label for="nlName">Naziv postavitve</label>
+      <input type="text" id="nlName" placeholder="npr. Pokalna tekma – začetna 11" />
+    </div>
+    <div class="form-group">
+      <label for="nlForm">Formacija</label>
+      <select id="nlForm">
+        <option value="4-3-3">4-3-3</option>
+        <option value="4-4-2">4-4-2</option>
+        <option value="3-5-2">3-5-2</option>
+      </select>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('newLineupModal')">Prekliči</button>
+      <button class="btn btn-primary" onclick="createNewLineup()">Ustvari</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Dodaj dogodek na urnik -->
+<div class="modal-backdrop" id="eventModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Dodaj trening ali tekmo</h3>
+      <button class="modal-close" onclick="closeModal('eventModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label for="evTitle">Naslov</label>
+      <input type="text" id="evTitle" placeholder="npr. Popoldanski taktični trening" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="evType">Tip dogodka</label>
+        <select id="evType">
+          <option value="trening">Trening</option>
+          <option value="tekma">Tekma</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="evDate">Datum</label>
+        <input type="date" id="evDate" value="{{ today_iso }}" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="evStart">Začetek</label>
+        <input type="time" id="evStart" value="17:00" />
+      </div>
+      <div class="form-group">
+        <label for="evEnd">Konec</label>
+        <input type="time" id="evEnd" value="18:30" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="evLoc">Lokacija</label>
+      <input type="text" id="evLoc" placeholder="Glavno igrišče" />
+    </div>
+    <div class="form-group">
+      <label for="evOpis">Opis (opcijsko)</label>
+      <textarea id="evOpis" rows="2" placeholder="Kratke opombe za igralce..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('eventModal')">Prekliči</button>
+      <button class="btn btn-primary" onclick="submitEvent()">Dodaj na urnik</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FORMATIONS = {
+  '4-3-3': [
+    { id: 'GK',  x: 50, y: 90 },
+    { id: 'LB',  x: 15, y: 72 },
+    { id: 'CB1', x: 38, y: 75 },
+    { id: 'CB2', x: 62, y: 75 },
+    { id: 'RB',  x: 85, y: 72 },
+    { id: 'CM1', x: 24, y: 49 },
+    { id: 'CM2', x: 50, y: 52 },
+    { id: 'CM3', x: 76, y: 49 },
+    { id: 'LW',  x: 19, y: 23 },
+    { id: 'ST',  x: 50, y: 17 },
+    { id: 'RW',  x: 81, y: 23 }
+  ],
+  '4-4-2': [
+    { id: 'GK',  x: 50, y: 90 },
+    { id: 'LB',  x: 15, y: 72 },
+    { id: 'CB1', x: 38, y: 75 },
+    { id: 'CB2', x: 62, y: 75 },
+    { id: 'RB',  x: 85, y: 72 },
+    { id: 'LM',  x: 15, y: 47 },
+    { id: 'CM1', x: 38, y: 50 },
+    { id: 'CM2', x: 62, y: 50 },
+    { id: 'RM',  x: 85, y: 47 },
+    { id: 'ST1', x: 36, y: 21 },
+    { id: 'ST2', x: 64, y: 21 }
+  ],
+  '3-5-2': [
+    { id: 'GK',  x: 50, y: 90 },
+    { id: 'CB1', x: 25, y: 74 },
+    { id: 'CB2', x: 50, y: 76 },
+    { id: 'CB3', x: 75, y: 74 },
+    { id: 'LWB', x: 13, y: 50 },
+    { id: 'CM1', x: 34, y: 53 },
+    { id: 'CDM', x: 50, y: 45 },
+    { id: 'CM2', x: 66, y: 53 },
+    { id: 'RWB', x: 87, y: 50 },
+    { id: 'ST1', x: 36, y: 20 },
+    { id: 'ST2', x: 64, y: 20 }
+  ]
+};
+
+let PLAYERS = [];
+let lineups = [];
+let activeLineupId = null;
+let selectedPlayerForClick = null;
+let events = [];
+let comments = [];
+
+function getCookie(name) {
+  const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+  return m ? decodeURIComponent(m.pop()) : '';
+}
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+async function apiRequest(url, method = 'GET', body = null) {
+  const opts = {
+    method,
+    headers: { 'X-CSRFToken': getCookie('csrftoken') },
+  };
+  if (body !== null) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const res = await fetch(url, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || 'Prišlo je do napake pri komunikaciji s strežnikom.');
+  }
+  return data;
+}
+
+function getActiveLineup() { return lineups.find(l => l.id === activeLineupId) || null; }
+function getPlayer(id) { return PLAYERS.find(p => p.id === id); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+async function loadDashboard() {
+  const data = await apiRequest('/api/trener/dashboard/');
+  PLAYERS = data.players || [];
+  lineups = data.lineups || [];
+  events = data.events || [];
+  comments = data.comments || [];
+  if (lineups.length && !lineups.some(l => l.id === activeLineupId)) {
+    activeLineupId = lineups[0].id;
+  }
+  renderLineupSelector();
+  renderPitch();
+  renderRoster();
+  renderPlayersTable();
+  renderSchedule();
+  renderComments();
+}
+
+function renderLineupSelector() {
+  const sel = document.getElementById('lineupSelect');
+  if (!lineups.length) {
+    sel.innerHTML = '<option value="">(Ni še postavitve)</option>';
+    return;
+  }
+  sel.innerHTML = lineups.map(l => `<option value="${l.id}" ${l.id === activeLineupId ? 'selected' : ''}>${escapeHtml(l.name)} (${l.formation})</option>`).join('');
+  const active = getActiveLineup();
+  if (active) document.getElementById('formationSelect').value = active.formation;
+}
+
+function renderPitch() {
+  const pitch = document.getElementById('pitch');
+  pitch.querySelectorAll('.pitch-slot').forEach(n => n.remove());
+  const lineup = getActiveLineup();
+  if (!lineup) {
+    document.getElementById('filledCount').textContent = 'Ustvari novo postavitev za začetek.';
+    return;
+  }
+  const coords = FORMATIONS[lineup.formation] || FORMATIONS['4-3-3'];
+  let filled = 0;
+
+  coords.forEach(pos => {
+    const pId = lineup.slots[pos.id];
+    const player = pId ? getPlayer(pId) : null;
+    if (player) filled++;
+
+    const slot = document.createElement('div');
+    slot.className = 'pitch-slot' + (player ? ' filled' : '');
+    slot.style.left = pos.x + '%';
+    slot.style.top = pos.y + '%';
+    slot.dataset.slotId = pos.id;
+
+    if (player) {
+      slot.draggable = true;
+      slot.ondragstart = e => {
+        e.dataTransfer.setData('text/plain', JSON.stringify({ playerId: player.id, fromSlot: pos.id }));
+      };
+    }
+
+    slot.ondragover = e => { e.preventDefault(); slot.classList.add('drag-over'); };
+    slot.ondragleave = () => slot.classList.remove('drag-over');
+    slot.ondrop = e => {
+      e.preventDefault();
+      slot.classList.remove('drag-over');
+      const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+      assignPlayerToSlot(data.playerId, pos.id, data.fromSlot);
+    };
+    slot.onclick = () => {
+      if (selectedPlayerForClick) {
+        assignPlayerToSlot(selectedPlayerForClick, pos.id, null);
+        selectedPlayerForClick = null;
+      }
+    };
+
+    const parts = player ? player.name.split(' ') : [];
+    const shortName = player ? (parts[0][0] + '. ' + parts.slice(1).join(' ')) : '';
+    slot.innerHTML = `
+      <div class="slot-circle">
+        ${player ? '#' + player.num : pos.id}
+        ${player ? `<span class="slot-remove" title="Odstrani" onclick="event.stopPropagation(); removeFromSlot('${pos.id}')">×</span>` : ''}
+      </div>
+      <div class="slot-label">${player ? pos.id + ' – ' + escapeHtml(shortName) : pos.id}</div>
+    `;
+    pitch.appendChild(slot);
+  });
+
+  document.getElementById('filledCount').textContent = `Dodeljenih igralcev: ${filled} / 11`;
+}
+
+function assignPlayerToSlot(playerId, targetSlot, fromSlot) {
+  const lineup = getActiveLineup();
+  if (!lineup) return;
+  const existingInTarget = lineup.slots[targetSlot];
+
+  Object.keys(lineup.slots).forEach(k => {
+    if (lineup.slots[k] === playerId) delete lineup.slots[k];
+  });
+  lineup.slots[targetSlot] = playerId;
+
+  if (fromSlot && existingInTarget && existingInTarget !== playerId) {
+    lineup.slots[fromSlot] = existingInTarget;
+  }
+  renderPitch();
+  renderRoster();
+}
+
+function removeFromSlot(slotId) {
+  const lineup = getActiveLineup();
+  if (!lineup) return;
+  delete lineup.slots[slotId];
+  renderPitch();
+  renderRoster();
+}
+
+function clearPitch() {
+  const lineup = getActiveLineup();
+  if (!lineup) return;
+  lineup.slots = {};
+  renderPitch();
+  renderRoster();
+  showToast('Igrišče je počiščeno. Klikni "Shrani postavitev" za shranjevanje.');
+}
+
+function loadLineup(id) {
+  activeLineupId = Number(id);
+  renderLineupSelector();
+  renderPitch();
+  renderRoster();
+}
+
+function changeFormation(form) {
+  const lineup = getActiveLineup();
+  if (!lineup) return;
+  const oldPlayers = Object.values(lineup.slots);
+  lineup.formation = form;
+  lineup.slots = {};
+  FORMATIONS[form].forEach((pos, i) => {
+    if (oldPlayers[i]) lineup.slots[pos.id] = oldPlayers[i];
+  });
+  renderLineupSelector();
+  renderPitch();
+  renderRoster();
+}
+
+async function saveCurrentLineup() {
+  const l = getActiveLineup();
+  if (!l) return showToast('Najprej ustvari postavitev.');
+  try {
+    const data = await apiRequest(`/api/trener/postavitve/${l.id}/`, 'PUT', {
+      name: l.name,
+      formation: l.formation,
+      slots: l.slots,
+    });
+    Object.assign(l, data.lineup);
+    renderLineupSelector();
+    renderPitch();
+    renderRoster();
+    showToast(`Postavitev "${l.name}" (${l.formation}) je shranjena v bazo.`);
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function renderRoster() {
+  const q = document.getElementById('rosterSearch').value.toLowerCase();
+  const active = getActiveLineup();
+  const assignedIds = new Set(active ? Object.values(active.slots) : []);
+  const list = document.getElementById('rosterList');
+  list.innerHTML = '';
+
+  PLAYERS.filter(p => p.name.toLowerCase().includes(q) || p.pos.toLowerCase().includes(q)).forEach(p => {
+    const isAssigned = assignedIds.has(p.id);
+    const card = document.createElement('div');
+    card.className = 'player-card' + (isAssigned ? ' assigned' : '') + (selectedPlayerForClick === p.id ? ' selected-click' : '');
+    card.draggable = true;
+    card.ondragstart = e => {
+      e.dataTransfer.setData('text/plain', JSON.stringify({ playerId: p.id, fromSlot: null }));
+    };
+    card.onclick = () => {
+      selectedPlayerForClick = (selectedPlayerForClick === p.id) ? null : p.id;
+      renderRoster();
+    };
+
+    card.innerHTML = `
+      <div class="player-left">
+        <div class="jersey">#${p.num}</div>
+        <div>
+          <div class="player-name-row">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="badge badge-green">${escapeHtml(p.pos)}</span>
+            ${p.status_code !== 'aktiven' ? `<span class="badge badge-red">${escapeHtml(p.status)}</span>` : ''}
+          </div>
+          <div class="player-specs">${p.visina || '—'} cm, ${p.teza || '—'} kg · Močna noga: ${escapeHtml(p.noga)}</div>
+        </div>
+      </div>
+      <button class="btn btn-sm btn-success-outline" onclick="event.stopPropagation(); openCommentModal(${p.id})">+ Komentar</button>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function renderPlayersTable() {
+  document.getElementById('playersTableBody').innerHTML = PLAYERS.map(p => `
+    <tr>
+      <td><strong>#${p.num}</strong></td>
+      <td><strong>${escapeHtml(p.name)}</strong></td>
+      <td><span class="badge badge-teal">${escapeHtml(p.pos)}</span></td>
+      <td>${p.visina || '—'} cm / ${p.teza || '—'} kg</td>
+      <td>${escapeHtml(p.noga)}</td>
+      <td><span class="badge ${p.status_code === 'aktiven' ? 'badge-green' : 'badge-red'}">${escapeHtml(p.status)}</span></td>
+      <td><button class="btn btn-sm" onclick="openCommentModal(${p.id})">+ Dodaj komentar</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderSchedule() {
+  document.getElementById('coachSchedule').innerHTML = events.map(e => `
+    <div class="sch-item ${e.tip}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+        <strong>${escapeHtml(e.naslov)}</strong>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge ${e.tip === 'trening' ? 'badge-green' : e.tip === 'tekma' ? 'badge-teal' : 'badge-amber'}">${escapeHtml(e.tip)}</span>
+          ${e.can_delete ? `<button class="btn btn-sm btn-danger-outline" style="padding:2px 7px;" onclick="deleteEvent(${e.id})" title="Izbriši">×</button>` : ''}
+        </div>
+      </div>
+      <div style="font-size:13px;color:#334155;">${escapeHtml(e.cas)}</div>
+      <div style="font-size:12px;color:#64748b;margin-top:3px;">Lokacija: ${escapeHtml(e.lokacija)}</div>
+    </div>
+  `).join('');
+}
+
+function renderComments() {
+  if (!comments.length) {
+    document.getElementById('coachCommentsList').innerHTML = '<div style="font-size:13px;color:#64748b;">Še ni napisanih komentarjev.</div>';
+    return;
+  }
+  document.getElementById('coachCommentsList').innerHTML = comments.map(c => {
+    const p = getPlayer(c.playerId);
+    const pName = c.playerName || (p ? p.name : 'Igralec');
+    return `
+      <div style="border:1px solid var(--border);border-radius:11px;padding:14px;margin-bottom:10px;background:#fbfdfb;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+          <div><strong>${escapeHtml(pName)}</strong> <span class="badge ${c.kontekst === 'trening' ? 'badge-green' : 'badge-teal'}">${c.kontekst === 'trening' ? 'Med treningom' : 'Med tekmo'}</span></div>
+          <span style="font-size:12px;color:#64748b;">${escapeHtml(c.cas)} ${c.dogodek ? '· ' + escapeHtml(c.dogodek) : ''}</span>
+        </div>
+        <div style="font-size:13.5px;">${escapeHtml(c.besedilo)}</div>
+      </div>`;
+  }).join('');
+}
+
+function openCommentModal(playerId) {
+  const sel = document.getElementById('cPlayer');
+  sel.innerHTML = PLAYERS.map(p => `<option value="${p.id}" ${p.id === playerId ? 'selected' : ''}>#${p.num} ${escapeHtml(p.name)} (${escapeHtml(p.pos)})</option>`).join('');
+  const evSel = document.getElementById('cEvent');
+  const relevantEvents = events.filter(e => e.tip === 'trening' || e.tip === 'tekma');
+  evSel.innerHTML = '<option value="">(Brez dogodka)</option>' +
+    relevantEvents.map(e => `<option value="${e.id}">${escapeHtml(e.naslov)} (${escapeHtml(e.cas)})</option>`).join('');
+  document.getElementById('cText').value = '';
+  document.getElementById('commentModal').classList.add('open');
+}
+
+async function submitComment() {
+  const playerId = Number(document.getElementById('cPlayer').value);
+  const kontekst = document.getElementById('cContext').value;
+  const dogodekId = document.getElementById('cEvent').value ? Number(document.getElementById('cEvent').value) : null;
+  const besedilo = document.getElementById('cText').value.trim();
+  if (!besedilo) return alert('Prosim vnesi besedilo komentarja.');
+
+  try {
+    const data = await apiRequest('/api/trener/komentarji/', 'POST', {
+      playerId, kontekst, dogodekId, besedilo
+    });
+    comments.unshift(data.comment);
+    renderComments();
+    closeModal('commentModal');
+    showToast('Zasebni komentar je bil shranjen in poslan igralcu.');
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function openNewLineupModal() {
+  document.getElementById('nlName').value = '';
+  document.getElementById('newLineupModal').classList.add('open');
+}
+
+async function createNewLineup() {
+  const name = document.getElementById('nlName').value.trim();
+  const formation = document.getElementById('nlForm').value;
+  if (!name) return alert('Vnesi naziv postavitve.');
+
+  try {
+    const data = await apiRequest('/api/trener/postavitve/', 'POST', { name, formation });
+    lineups.unshift(data.lineup);
+    activeLineupId = data.lineup.id;
+    renderLineupSelector();
+    renderPitch();
+    renderRoster();
+    closeModal('newLineupModal');
+    showToast(`Ustvarjena nova postavitev "${name}".`);
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function openAddEventModal() {
+  document.getElementById('evTitle').value = '';
+  document.getElementById('evOpis').value = '';
+  document.getElementById('eventModal').classList.add('open');
+}
+
+async function submitEvent() {
+  const naslov = document.getElementById('evTitle').value.trim();
+  const tip = document.getElementById('evType').value;
+  const datum = document.getElementById('evDate').value;
+  const ura_od = document.getElementById('evStart').value;
+  const ura_do = document.getElementById('evEnd').value;
+  const lokacija = document.getElementById('evLoc').value.trim() || 'Glavno igrišče';
+  const opis = document.getElementById('evOpis').value.trim();
+  if (!naslov || !datum || !ura_od || !ura_do) return alert('Izpolni naslov, datum in čas dogodka.');
+
+  try {
+    const data = await apiRequest('/api/trener/urnik/', 'POST', {
+      naslov, tip, datum, ura_od, ura_do, lokacija, opis
+    });
+    events.unshift(data.event);
+    renderSchedule();
+    closeModal('eventModal');
+    showToast('Dogodek dodan na urnik ekipe.');
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function deleteEvent(id) {
+  if (!confirm('Ali res želiš izbrisati ta dogodek z urnika?')) return;
+  try {
+    await apiRequest(`/api/trener/urnik/${id}/`, 'DELETE');
+    events = events.filter(e => e.id !== id);
+    renderSchedule();
+    showToast('Dogodek odstranjen z urnika.');
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function switchTab(name) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
